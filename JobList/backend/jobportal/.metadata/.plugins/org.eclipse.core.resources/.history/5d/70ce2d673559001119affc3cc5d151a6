@@ -1,0 +1,53 @@
+package mth.controller;
+
+import mth.models.Jobs;
+import mth.service.JobsService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/jobs")
+@CrossOrigin(origins = "*")
+public class JobsController {
+
+    @Autowired
+    private JobsService jobsService;
+
+    @GetMapping
+    public List<Jobs> getAllJobs() {
+        return jobsService.getAllJobs();
+    }
+
+    @GetMapping("/active")
+    public List<Jobs> getActiveJobs() {
+        return jobsService.getActiveJobs();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Jobs> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(jobsService.getJobById(id));
+    }
+
+    @GetMapping("/recruiter/{recruiterId}")
+    public List<Jobs> getByRecruiter(@PathVariable Long recruiterId) {
+        return jobsService.getJobsByRecruiter(recruiterId);
+    }
+
+    @PostMapping
+    public ResponseEntity<Jobs> createJob(@RequestBody Jobs job) {
+        return ResponseEntity.ok(jobsService.createJob(job));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Jobs> updateJob(@PathVariable Long id, @RequestBody Jobs job) {
+        return ResponseEntity.ok(jobsService.updateJob(id, job));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteJob(@PathVariable Long id) {
+        jobsService.deleteJob(id);
+        return ResponseEntity.ok("Deleted");
+    }
+}

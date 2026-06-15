@@ -1,0 +1,82 @@
+.login-container {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(42, 183, 169, 0.2), transparent 28%),
+    radial-gradient(circle at 80% 80%, rgba(244, 184, 96, 0.24), transparent 30%),
+    linear-gradient(135deg, #eef7f5 0%, #f6f8fb 48%, #fff7eb 100%);
+}
+
+.login-form {
+  width: min(100%, 410px);
+  padding: 34px;
+  border: 1px solid rgba(223, 231, 239, 0.85);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.login-form h2 {
+  margin-bottom: 24px;
+  text-align: center;
+  color: var(--primary-dark);
+}
+
+.login-form input,
+.login-form select {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 15px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fbfdff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-form input:focus,
+.login-form select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(42, 183, 169, 0.16);
+}
+
+.login-form button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+  box-shadow: 0 12px 22px rgba(15, 93, 126, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 28px rgba(15, 93, 126, 0.3);
+}
+
+.login-form p {
+  margin: 18px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.login-form a {
+  color: var(--primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (max-width: 460px) {
+  .login-form {
+    padding: 26px 20px;
+  }
+}

@@ -1,0 +1,8 @@
+spring.application.name=joblist
+server.port=8081
+spring.datasource.driver-class-name = org.postgresql.Driver
+spring.datasource.url = jdbc:postgresql://localhost:5432/jobportal_db
+spring.datasource.username = postgres
+spring.datasource.password=Maggie@1707
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true

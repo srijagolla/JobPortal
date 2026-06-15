@@ -1,0 +1,26 @@
+package mth.models;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "users")
+@Data
+public class Users {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+
+    @Column(unique = true)
+    private String email;
+
+    private String password;
+    private String phone;
+    private String role; // ADMIN, RECRUITER, JOB_SEEKER
+
+    private LocalDateTime createdAt = LocalDateTime.now();
+}

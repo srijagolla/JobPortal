@@ -1,0 +1,82 @@
+package mth.joblist.controller;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import mth.joblist.dto.Dtos.*;
+import mth.joblist.model.ApplicationStatus;
+import mth.joblist.model.JobType;
+import mth.joblist.service.JobService;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api")
+@RequiredArgsConstructor
+public class JobController {
+
+    private final JobService jobService;
+
+    // ── Jobs ──────────────────────────────────────────────────────────────────
+
+    @GetMapping("/jobs")
+    public List<JobResponse> listJobs(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String location,
+            @RequestParam(required = false) JobType type) {
+        return jobService.listJobs(keyword, location, type);
+    }
+
+    @GetMapping("/jobs/{id}")
+    public JobResponse getJob(@PathVariable Long id) {
+        return jobService.getJob(id);
+    }
+
+    @PostMapping("/jobs")
+    @ResponseStatus(HttpStatus.CREATED)
+    public JobResponse createJob(@Valid @RequestBody CreateJobRequest req) {
+        return jobService.createJob(req);
+    }
+
+    @PutMapping("/jobs/{id}")
+    public JobResponse updateJob(@PathVariable Long id, @Valid @RequestBody CreateJobRequest req) {
+        return jobService.updateJob(id, req);
+    }
+
+    @DeleteMapping("/jobs/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteJob(@PathVariable Long id) {
+        jobService.deleteJob(id);
+    }
+
+    @GetMapping("/jobs/employer/{userId}")
+    public List<JobResponse> getEmployerJobs(@PathVariable String userId) {
+        return jobService.getJobsByEmployer(userId);
+    }
+
+    // ── Applications ─────────────────────────────────────────────────────────
+
+    @PostMapping("/jobs/{jobId}/apply")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApplicationResponse apply(@PathVariable Long jobId, @Valid @RequestBody ApplyRequest req) {
+        return jobService.apply(jobId, req);
+    }
+
+    @GetMapping("/jobs/{jobId}/applications")
+    public List<ApplicationResponse> getApplications(@PathVariable Long jobId) {
+        return jobService.getApplicationsForJob(jobId);
+    }
+
+    @GetMapping("/applications/my/{userId}")
+    public List<ApplicationResponse> getMyApplications(@PathVariable String userId) {
+        return jobService.getMyApplications(userId);
+    }
+
+    @PutMapping("/applications/{appId}/status")
+    public ApplicationResponse updateStatus(
+            @PathVariable Long appId,
+            @Valid @RequestBody UpdateStatusRequest req) {
+        return jobService.updateStatus(appId, req.getStatus());
+    }
+}

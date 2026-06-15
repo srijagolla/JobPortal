@@ -1,0 +1,48 @@
+package mth.service;
+
+import mth.models.Users;
+import mth.repository.UsersRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class UsersService {
+
+    @Autowired
+    private UsersRepository usersRepository;
+
+    public List<Users> getAllUsers() {
+        return usersRepository.findAll();
+    }
+
+    public Optional<Users> getUserById(Long id) {
+        return usersRepository.findById(id);
+    }
+
+    public Optional<Users> getUserByEmail(String email) {
+        return usersRepository.findByEmail(email);
+    }
+
+    public Users saveUser(Users user) {
+        return usersRepository.save(user);
+    }
+
+    public Users updateUser(Long id, Users updated) {
+        Users user = usersRepository.findById(id).orElseThrow();
+        user.setName(updated.getName());
+        user.setPhone(updated.getPhone());
+        user.setEmail(updated.getEmail());
+        user.setRole(updated.getRole());
+        return usersRepository.save(user);
+    }
+
+    public void deleteUser(Long id) {
+        usersRepository.deleteById(id);
+    }
+
+    public boolean emailExists(String email) {
+        return usersRepository.existsByEmail(email);
+    }
+}

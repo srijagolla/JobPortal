@@ -1,0 +1,49 @@
+package mth.service;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import mth.models.Users;
+import mth.repository.UsersRepository;
+
+@Service
+public class UsersService {
+
+    @Autowired
+    private UsersRepository usersRepository;
+
+    public String registerUser(Users user) {
+
+        System.out.println("Register request received");
+        System.out.println("Email: " + user.getEmail());
+
+        if (usersRepository.existsByEmail(user.getEmail())) {
+            return "User already exists";
+        }
+
+        usersRepository.save(user);
+
+        System.out.println("Saved to database");
+
+        return "Registration successful";
+    }
+
+    public String loginUser(String email, String password) {
+
+        System.out.println("Login attempt: " + email);
+
+        Optional<Users> user = usersRepository.findByEmail(email);
+
+        if (user.isEmpty()) {
+            return "User not found";
+        }
+
+        if (!user.get().getPassword().trim().equals(password.trim())) {
+            return "Invalid password";
+        }
+
+        return "Login successful";
+    }
+}

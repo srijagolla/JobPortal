@@ -1,0 +1,51 @@
+package mth.service;
+
+import mth.models.Jobs;
+import mth.repository.JobsRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class JobsService {
+
+    @Autowired
+    private JobsRepository jobsRepository;
+
+    public List<Jobs> getAllJobs() {
+        return jobsRepository.findAll();
+    }
+
+    public List<Jobs> getActiveJobs() {
+        return jobsRepository.findByActiveTrue();
+    }
+
+    public List<Jobs> getJobsByRecruiter(Long recruiterId) {
+        return jobsRepository.findByRecruiterId(recruiterId);
+    }
+
+    public Jobs getJobById(Long id) {
+        return jobsRepository.findById(id).orElseThrow();
+    }
+
+    public Jobs createJob(Jobs job) {
+        return jobsRepository.save(job);
+    }
+
+    public Jobs updateJob(Long id, Jobs updated) {
+        Jobs job = jobsRepository.findById(id).orElseThrow();
+        job.setTitle(updated.getTitle());
+        job.setCompany(updated.getCompany());
+        job.setLocation(updated.getLocation());
+        job.setType(updated.getType());
+        job.setExperience(updated.getExperience());
+        job.setSalary(updated.getSalary());
+        job.setSkills(updated.getSkills());
+        job.setDescription(updated.getDescription());
+        return jobsRepository.save(job);
+    }
+
+    public void deleteJob(Long id) {
+        jobsRepository.deleteById(id);
+    }
+}

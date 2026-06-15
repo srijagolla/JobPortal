@@ -1,0 +1,211 @@
+/* src/styles/Landing.css */
+
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f6f9;
+  font-family: inherit;
+}
+
+/* ── Nav ── */
+.land-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.land-logo {
+  font-size: 17px;
+  font-weight: 800;
+  color: #1a3a4a;
+  letter-spacing: 0.01em;
+}
+.land-logo span { color: #f59e0b; }
+
+.land-nav-links { display: flex; gap: 8px; }
+
+/* ── Buttons ── */
+.land-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1.5px solid transparent;
+}
+.land-btn--ghost {
+  background: transparent;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+.land-btn--ghost:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+.land-btn--primary {
+  background: #0f5d7e;
+  border-color: #0f5d7e;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 93, 126, 0.25);
+}
+.land-btn--primary:hover {
+  background: #0a4a63;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 93, 126, 0.3);
+}
+.land-btn--lg {
+  padding: 12px 28px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+/* ── Hero ── */
+.land-hero {
+  text-align: center;
+  padding: 4rem 2rem 3rem;
+  background: #ffffff;
+}
+.land-hero h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1a2e44;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+.land-accent { color: #0f5d7e; }
+.land-hero p {
+  font-size: 15px;
+  color: #64748b;
+  max-width: 480px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+}
+.land-hero-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Stats ── */
+.land-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+.land-stat {
+  padding: 1.5rem;
+  text-align: center;
+}
+.land-stat + .land-stat { border-left: 1px solid #e2e8f0; }
+.land-stat__num {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f5d7e;
+}
+.land-stat__lbl {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Features ── */
+.land-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 2.5rem 2.5rem;
+}
+.land-feat {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.land-feat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+}
+.land-feat__icon {
+  font-size: 24px;
+  margin-bottom: 0.75rem;
+}
+.land-feat__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a2e44;
+  margin-bottom: 6px;
+}
+.land-feat__desc {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* ── CTA strip ── */
+.land-cta {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: #0f5d7e;
+}
+.land-cta h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.land-cta p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 1.5rem;
+}
+.land-cta .land-btn--primary {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #1a1a1a;
+}
+.land-cta .land-btn--primary:hover {
+  background: #e88e00;
+}
+
+/* ── Footer ── */
+.land-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: #1a3a4a;
+  margin-top: auto;
+}
+.land-footer p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .land-hero h1 { font-size: 24px; }
+  .land-features { grid-template-columns: 1fr; padding: 1.5rem; }
+  .land-stats { grid-template-columns: 1fr; }
+  .land-stat + .land-stat { border-left: none; border-top: 1px solid #e2e8f0; }
+  .land-footer { flex-direction: column; gap: 6px; text-align: center; }
+  .land-nav { padding: 1rem 1.25rem; }
+}

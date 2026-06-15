@@ -1,0 +1,25 @@
+package mth.models;
+
+import jakarta.persistence.*;
+import lombok.Data;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "applications")
+@Data
+public class Applications {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Long jobId;
+    private Long userId;
+    private String status = "Applied"; // Applied, Shortlisted, Rejected, Selected
+
+    @Column(columnDefinition = "TEXT")
+    private String coverLetter;
+
+    private String resumeName;
+    private LocalDate appliedDate = LocalDate.now();
+}	
